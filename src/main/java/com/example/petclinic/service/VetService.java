@@ -1,9 +1,10 @@
 package com.example.petclinic.service;
 
 import com.example.petclinic.model.Vet;
-import com.example.petclinic.repository.UserRepository;
 import com.example.petclinic.repository.VetRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -25,6 +26,7 @@ public class VetService {
         return vets.findAll();
     }
     public Vet getVetById(String id){
-        return vets.findById(id).orElse(null);
+        return vets.findById(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, "Vet not found"));
     }
 }

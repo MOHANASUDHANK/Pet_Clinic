@@ -1,15 +1,16 @@
 package com.example.petclinic.service;
 
 import com.example.petclinic.model.Pet;
-import com.example.petclinic.repository.OwnerRepository;
+
 import com.example.petclinic.repository.PetRepository;
 import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Update;
-import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+
 import java.util.List;
-import java.util.Objects;
 
 @Service
 public class PetService {
@@ -23,6 +24,7 @@ public class PetService {
         this.ids = ids;
     }
     public Pet addPet(Pet pet) {
+        ownerService.getOwnerById(pet.ownerId);
         pet.id=ids.nextId("P");
         Pet saved = pets.save(pet);
         ownerService.addPet(pet.ownerId,pet.id);
@@ -34,10 +36,12 @@ public class PetService {
     }
 
     public Pet getPetById(String id) {
-        return pets.findById(id).orElse(null);
+        return pets.findById(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, "Pet not found"));
     }
 
     public Pet updatePet(Pet pet) {
+        ownerService.getOwnerById(pet.ownerId);
         Pet old = getPetById(pet.id);
         Pet saved = pets.save(pet);
         if(!saved.ownerId.equals(old.ownerId)){
@@ -49,6 +53,7 @@ public class PetService {
     public void deletePetById(String id) {
         Pet pet = getPetById(id);
         pets.deleteById(pet.id);
+        ownerService.getOwnerById(pet.ownerId);
         ownerService.removePet(pet.ownerId,pet.id);
     }
 

@@ -1,10 +1,10 @@
 package com.example.petclinic.service;
 
-import com.example.petclinic.model.Pet;
 import com.example.petclinic.model.Visit;
 import com.example.petclinic.repository.VisitRepository;
-import org.apache.catalina.LifecycleState;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -23,6 +23,8 @@ public class VisitService {
     }
 
     public Visit bookVisit(Visit visit) {
+        vetService.getVetById(visit.vetId);
+        petService.getPetById(visit.petId);
         visit.id = ids.nextId("A");
         visit.status = "BOOKED";
         return visits.save(visit);
@@ -33,7 +35,7 @@ public class VisitService {
     }
 
     public Visit getVisitById(String id){
-        return visits.findById(id).orElse(null);
+        return visits.findById(id).orElseThrow(()->(new ResponseStatusException(HttpStatus.NOT_FOUND,"Visit not found")));
     }
 
     public List<Visit> getVisitsByPet(String petId){
@@ -41,9 +43,13 @@ public class VisitService {
     }
 
     public Visit changeStatus(String id,String status){
-        Visit visit = visits.findById(id).orElse(null);
+        if (status==null || status.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Status cannot be empty");
+        }
+        Visit visit = visits.findById(id).orElseThrow(()->(new ResponseStatusException(HttpStatus.NOT_FOUND,"Visit not found")));
         visit.status = status;
         return visits.save(visit);
     }
+
 }
 

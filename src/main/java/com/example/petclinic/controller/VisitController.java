@@ -2,9 +2,11 @@ package com.example.petclinic.controller;
 
 import com.example.petclinic.model.Visit;
 import com.example.petclinic.service.VisitService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/visit")
@@ -22,7 +24,7 @@ public class VisitController {
     }
 
     @PostMapping
-    public Visit bookVisit(@RequestBody Visit visit){
+    public Visit bookVisit(@Valid @RequestBody Visit visit){
         return visitService.bookVisit(visit);
     }
 
@@ -36,7 +38,7 @@ public class VisitController {
         return visitService.getVisitsByPet(petId);
     }
     @PostMapping("/{id}/status")
-    public Visit changeStatus(@PathVariable String id, @RequestParam String status){
-        return visitService.changeStatus(id, status);
+    public Visit changeStatus(@PathVariable String id, @RequestParam Map<String,String> status){
+        return visitService.changeStatus(id, status.get("status"));
     }
 }

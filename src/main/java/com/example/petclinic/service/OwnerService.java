@@ -4,7 +4,9 @@ import com.example.petclinic.model.Owner;
 import com.example.petclinic.model.Pet;
 import com.example.petclinic.repository.OwnerRepository;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -31,7 +33,8 @@ public class OwnerService {
         return owners.findAll();
     }
     public Owner getOwnerById(String id){
-        return owners.findById(id).orElse(null);
+        return owners.findById(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, "Owner not found"));
     }
     public void addPet(String ownerId, String petId){
         Owner owner = getOwnerById(ownerId);

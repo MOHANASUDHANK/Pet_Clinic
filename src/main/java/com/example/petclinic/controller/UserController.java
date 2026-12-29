@@ -3,6 +3,7 @@ package com.example.petclinic.controller;
 import com.example.petclinic.model.User;
 import com.example.petclinic.repository.UserRepository;
 import com.example.petclinic.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,7 +18,7 @@ public class UserController {
     }
 
     @PostMapping
-    public User addUser(@RequestBody User user){
+    public User addUser(@Valid @RequestBody User user){
         return userService.addUser(user);
     }
 

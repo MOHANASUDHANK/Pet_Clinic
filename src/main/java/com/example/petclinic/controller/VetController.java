@@ -2,6 +2,7 @@ package com.example.petclinic.controller;
 
 import com.example.petclinic.model.Vet;
 import com.example.petclinic.service.VetService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,7 +17,7 @@ public class VetController {
     }
 
     @PostMapping
-    public Vet addVet(@RequestBody Vet vet) {
+    public Vet addVet(@Valid @RequestBody Vet vet) {
         return vetService.addVet(vet);
     }
     @GetMapping

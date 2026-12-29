@@ -3,6 +3,7 @@ package com.example.petclinic.controller;
 import com.example.petclinic.model.Pet;
 import com.example.petclinic.repository.PetRepository;
 import com.example.petclinic.service.PetService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,7 +12,7 @@ import java.util.List;
 @RequestMapping("/pet")
 public class PetController {
 
-    private PetService petService;
+    private final PetService petService;
     public PetController(PetService petService) {
         this.petService = petService;
     }
@@ -20,7 +21,7 @@ public class PetController {
         return petService.getPets();
     }
     @PostMapping
-    public Pet addPet(@RequestBody Pet pet) {
+    public Pet addPet(@Valid @RequestBody Pet pet) {
         return petService.addPet(pet);
     }
 
@@ -29,7 +30,7 @@ public class PetController {
         return petService.getPetById(id);
     }
     @PutMapping("/{id}")
-    public Pet updatePet(@PathVariable String id,@RequestBody Pet pet) {
+    public Pet updatePet(@PathVariable String id,@Valid @RequestBody Pet pet) {
         return petService.updatePet(pet);
     }
 

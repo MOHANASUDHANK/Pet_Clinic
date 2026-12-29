@@ -5,6 +5,7 @@ import com.example.petclinic.model.Pet;
 import com.example.petclinic.repository.PetRepository;
 import com.example.petclinic.service.OwnerService;
 import com.example.petclinic.service.PetService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,7 +28,7 @@ public class OwnerController {
     }
 
     @PostMapping
-    public Owner addOwner(@RequestBody Owner owner) {
+    public Owner addOwner(@Valid @RequestBody Owner owner) {
         return ownerService.addOwner(owner);
     }
 
