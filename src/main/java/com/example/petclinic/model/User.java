@@ -1,6 +1,5 @@
 package com.example.petclinic.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -16,10 +15,6 @@ public class User {
 
     @Email(message = "Invalid Email")
     public String email;
-
-    @Size(min = 8,max = 64,message = "Password must be 8 to 64 characters")
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    public String password;
 
     @Pattern(regexp = "\\d{10}",message="Invalid mobile number")
     public String phone;

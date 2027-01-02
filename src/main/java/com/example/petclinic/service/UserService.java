@@ -3,7 +3,6 @@ package com.example.petclinic.service;
 import com.example.petclinic.model.User;
 import com.example.petclinic.repository.UserRepository;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -13,12 +12,10 @@ import java.util.List;
 public class UserService {
     private final UserRepository users;
     private final IdGenerator ids;
-    private final PasswordEncoder encoder;
 
-    public UserService(UserRepository users, IdGenerator ids, PasswordEncoder encoder) {
+    public UserService(UserRepository users, IdGenerator ids) {
         this.users = users;
         this.ids = ids;
-        this.encoder = encoder;
     }
 
     public User addUser(User user) {
@@ -34,4 +31,17 @@ public class UserService {
         return users.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
     }
+
+    public User updateUser(String id,  User user) {
+        getUserById(id);
+        user.id=id;
+        return users.save(user);
+    }
+
+    public void deleteUserById(String id) {
+        getUserById(id);
+        users.deleteById(id);
+    }
+
+
 }

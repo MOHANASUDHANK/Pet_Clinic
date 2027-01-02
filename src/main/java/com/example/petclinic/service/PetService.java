@@ -58,9 +58,10 @@ public class PetService {
     }
 
     public List<Pet> findByOwnerId(String ownerId) {
-        return pets.findAll().stream().filter(pet -> ownerId.equals(pet.ownerId)).toList();
-
+        ownerService.getOwnerById(ownerId);
+        return pets.findByOwnerId(ownerId);
     }
+
 
 
 }

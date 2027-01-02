@@ -1,7 +1,6 @@
 package com.example.petclinic.controller;
 
 import com.example.petclinic.model.User;
-import com.example.petclinic.repository.UserRepository;
 import com.example.petclinic.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -30,5 +29,15 @@ public class UserController {
     @GetMapping("/{id}")
     public User getUserById(@PathVariable String id){
         return userService.getUserById(id);
+    }
+
+    @PutMapping("/{id}")
+    public User updateUser(@PathVariable String id, @Valid @RequestBody User user){
+        return userService.updateUser(id,user);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteUser(@PathVariable String id){
+        userService.deleteUserById(id);
     }
 }

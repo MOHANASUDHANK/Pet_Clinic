@@ -31,6 +31,7 @@ public class PetController {
     }
     @PutMapping("/{id}")
     public Pet updatePet(@PathVariable String id,@Valid @RequestBody Pet pet) {
+        pet.id=id;
         return petService.updatePet(pet);
     }
 

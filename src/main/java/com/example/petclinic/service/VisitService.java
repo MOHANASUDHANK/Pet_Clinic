@@ -50,6 +50,5 @@ public class VisitService {
         visit.status = status;
         return visits.save(visit);
     }
-
 }
 
